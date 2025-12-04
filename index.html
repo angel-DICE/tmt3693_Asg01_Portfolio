@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PORTFOLIO | JEAN CHEAH</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <header class="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="logo">
+        <h2 class="logo-heading">JEAN CHEAH MING SAN</h2>
+      </div>
+
+      <!-- Hamburger menu (bars → X) -->
+      <div class="hamburger" id="hamburger" 
+          role="button" 
+          aria-label="Toggle navigation menu" 
+          aria-expanded="true" 
+          aria-controls="main-menu">
+          <div class="bar1"></div>
+          <div class="bar2"></div>
+          <div class="bar3"></div>
+      </div>
+
+      <nav class="menu" id="main-menu">
+        <ul class="menu-list">
+          <li><a class="links" href="#home">Home</a></li>
+          <li><a class="links" href="#projects">Projects</a></li>
+          <li><a class="links" href="#about">About</a></li>
+          <li><a class="links" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="intro">
+        <h3 class="greet-heading">Hello, I'm</h3>
+        <h1 class="my-heading_name">Jean Cheah</h1>
+        <h4 class="sub-heading">A Multimedia Computing Student with a Passion for Creative Tech</h4>
+        <div class="intro-buttons">
+          <a href="#contact" class="btn common-btn get-in-touch-btn">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="portfolio">
+      <h1 class="my-heading">My Projects</h1>
+      <div class="projects-grid">
+
+        <!-- CARD 1 -->
+        <div class="project-card"
+          data-title="Vehicle Rental Database Application"
+          data-desc="A full database management system including customer records, vehicle inventory, rental history, and analytical reports."
+          data-img="assets/CarRental_jpg/popup_vehicleRental_01.jpg,assets/CarRental_jpg/popup_vehicleRental_02.jpg,assets/CarRental_jpg/popup_vehicleRental_03.jpg">
+          <img src="assets/CarRental_jpg/vehicleRentalLatest_Cover.jpg" alt="Vehicle Rental Database Application interface">
+          <h3>Vehicle Rental Database Application</h3>
+          <p>Created a database-driven rental management system with CRUD operations and analytical reports.</p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="project-card"
+          data-title="ART Booking App Prototype"
+          data-desc="A mobile app prototype designed for the Kuching ART service, featuring interactive maps and smart nearest-station suggestions."
+          data-img="assets/ART_jpg/ART_01.jpg,assets/ART_jpg/ART_02.jpg,assets/ART_jpg/ART_03.jpg,assets/ART_jpg/ART_04.jpg,assets/ART_jpg/ART_05.jpg">
+          <img src="assets/ART_jpg/ARTApp_Cover.jpg" alt="ART Booking App Prototype interface">
+          <h3>ART Booking App Prototype</h3>
+          <p>Created an accessibility-focused mobile app prototype for Kuching ART service.</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="project-card"
+          data-title="Java Awareness App"
+          data-desc="A gamified educational desktop application promoting environmental awareness through quizzes and interactive content."
+          data-img="assets/Java_jpg/JavaAwarenessApp_01.jpg,assets/Java_jpg/JavaAwarenessApp_02.jpg,assets/Java_jpg/JavaAwarenessApp_03.jpg,assets/Java_jpg/JavaAwarenessApp_04.jpg,assets/Java_jpg/JavaAwarenessApp_05.jpg">
+          <img src="assets/Java_jpg/JavaAwarenessApp_Cover.jpg" alt="Java Awareness App interface">
+          <h3>Java Awareness App</h3>
+          <p>Designed a gamified educational desktop application to raise environmental awareness.</p>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="project-card"
+          data-title="GFarm Quest – NASA Hackathon"
+          data-desc="A data-driven environmental simulation game using NASA satellite data to influence soil quality and weather."
+          data-img="assets/GFarmQuest_jpg/GFarmQuest-NASAHackathon_01.jpg,assets/GFarmQuest_jpg/GFarmQuest-NASAHackathon_02.jpg,assets/GFarmQuest_jpg/GFarmQuest-NASAHackathon_03.jpg,assets/GFarmQuest_jpg/GFarmQuest-NASAHackathon_04.jpg">
+          <img src="assets/GFarmQuest_jpg/GFarmQuest-NASAHackathon_Cover.jpg" alt="GFarm Quest game interface">
+          <h3>GFarm Quest - NASA Hackathon</h3>
+          <p>Implemented data-driven game logic influencing soil and weather conditions using Unity scripting.</p>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="project-card"
+          data-title="AgriSense – UPM Hackathon"
+          data-desc="An IoT and AI-integrated dashboard visualizing real-time data and disease forecasting for smart farming."
+          data-img="assets/AgriSense_jpg/AgriSense-UPMHackathon_01.jpg,assets/AgriSense_jpg/AgriSense-UPMHackathon_02.jpg,assets/AgriSense_jpg/AgriSense-UPMHackathon_03.jpg">
+          <img src="assets/AgriSense_jpg/AgriSense_Cover.jpg" alt="AgriSense IoT Dashboard interface">
+          <h3>AgriSense - UPM Hackathon</h3>
+          <p>Developed an interactive dashboard showing real-time data and AI-based disease forecasting.</p>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="project-card"
+          data-title="3D Horror Game Project"
+          data-desc="A retro 3D pixel-horror game promoting environmental awareness with collectible items and hazard avoidance."
+          data-img="assets/3D_jpg/3DHorrorGameProject_01.jpg,assets/3D_jpg/3DHorrorGameProject_02.jpg,assets/3D_jpg/3DHorrorGameProject_03.jpg">
+          <img src="assets/3D_jpg/3DHorrorGameProject_Cover.jpg" alt="3D Horror Game interface">
+          <h3>3D Horror Game Project</h3>
+          <p>A retro 3D pixel horror game promoting environment awareness by implementing recyclable item collection mechanics.</p>
+        </div>
+
+      </div>
+
+      <!-- Popup Modal -->
+      <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+        <div class="modal-content">
+          <span class="close-modal" role="button" tabindex="0" aria-label="Close Modal">&times;</span>
+          <div class="modal-image-container">
+            <button id="prevImg" class="img-nav" aria-label="Previous Image">&lt;</button>
+            <img id="modalImgContainer" src="" alt="Project Image">
+            <button id="nextImg" class="img-nav" aria-label="Next Image">&gt;</button>
+          </div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+        </div>
+      </div>
+    </section>
+
+      <!-- About Me Section --> 
+      <section id="about" class="about"> 
+          <div class="about-text"> 
+            <h1 class="my-heading_about">About Me</h1> 
+            <p class="lead-para">I am a Year 3 Multimedia Computing student at UNIMAS, exploring the intersection of technology and creativity. I enjoy turning ideas into interactive experiences using Unity, Figma, Java, and C++. </p> <p>My passion lies in UI/UX design, storytelling, and engaging audiences through immersive digital projects. I continuously challenge myself to learn and create impactful digital experiences. </p> 
+          </div> 
+      </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h1 class="my-heading_contact">Contact Me</h1>
+      <div class="contact-content">
+        <div class="contact-form-container">
+          <form id="contact-form" class="contact-form" aria-label="Contact Form">
+            <label for="name" class="sr-only">Your Name</label>
+            <input class="form-controls" type="text" name="name" placeholder="Your Name" required>
+
+            <label for="email" class="sr-only">Your Email</label>
+            <input class="form-controls" type="email" name="email" placeholder="Your Email" required>
+
+            <label for="message" class="sr-only">Your Message</label>
+            <textarea class="form-controls" name="message" rows="4" placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn common-btn">Send Message</button>
+            <p id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+       
+        <div class="contact-details">
+          <h2>Get in Touch</h2>
+          <h3>Jean Cheah Ming San</h3>
+          <p1>Universiti Malaysia Sarawak (UNIMAS)</p1>
+          <p>Email: 99256@siswa.unimas.my</p>
+          <p>Phone: +60 16-3254176</p>
+          <p>Address: Bayan Lepas, Penang, Malaysia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© <span id="year"></span> Angel Bong. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa fa-facebook-f"></i></a>
+        <a href="#"><i class="fa fa-twitter"></i></a>
+        <a href="#"><i class="fa fa-instagram"></i></a>
+        <a href="#"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

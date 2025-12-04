@@ -1,0 +1,703 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+/*Removes all browser default margin/padding*/
+/*Ensures width/height calculations include padding & borders*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+/* ========= GLOBAL ========= */
+/*Prevents horizontal scrollbars*/
+html, body {
+  overflow-x: hidden;
+}
+
+/* ========= DESKTOP ========= */
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5rem;
+  position: fixed;
+  top: 0;
+  width: 100%;  /*Stretches full width of the screen*/
+  background-image: linear-gradient(90deg, #6BBA9E, #439B7C, #237F5E);
+  z-index: 1000;  /*Prevent the hero image or modal cover the navbar*/
+}
+
+.logo-heading {
+  color: #000;
+  font-size: 2rem;
+}
+
+/*Turns <li> items into a horizontal menu*/
+.menu-list {
+  display: flex;
+  list-style: none;
+}
+.menu-list li {
+  margin-left: 2rem;
+}
+
+/*Adds underline effect when you hover*/
+/*Highlights the active page*/
+.links {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.links:hover {
+  border-bottom: 2px solid #000;
+  font-weight: bold;
+}
+.links:focus {
+  outline: 3px solid #237F5E;
+  outline-offset: 3px;
+}
+.links.active {
+  font-weight: 700;
+  border-bottom: 2px solid #000;
+}
+
+/* Hamburger (Menu button and Close button) */
+.hamburger {
+  display: none; /*Hidden on desktop*/
+  cursor: pointer;
+  position: absolute;
+  top: 22px;
+  right: 50px;
+  z-index: 1001;
+}
+.hamburger div {
+  width: 20px;
+  height: 3px;
+  background-color: #000;
+  margin: 6px 0;
+  transition: 0.4s;
+}
+.hamburger.change .bar1 {
+  transform: rotate(-45deg) translate(-7px, 6px);
+}
+.hamburger.change .bar2 {
+  opacity: 0;
+}
+.hamburger.change .bar3 {
+  transform: rotate(45deg) translate(-7px, -6px);
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+}
+
+/* HERO */
+/*Full-screen background with semi-dark overlay*/
+/*Positions the text on left side*/
+/*Uses flexbox to center content vertically*/
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/Jean_jpg/Jean.jpg') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 5rem;
+  color: #fff;
+}
+.greet-heading {
+  font-size: 1.5rem;
+  font-weight: lighter;
+}
+.my-heading_name {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ACF9E8;
+}
+.sub-heading {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+.intro-buttons .btn {
+  margin-right: 100px;
+}
+.get-in-touch-btn {
+  background-color: #237F5E;
+  color: #fff;
+  border: 2px solid #237F5E;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.get-in-touch-btn:hover {
+  background-color: #6FE0B7;
+  color: #000;
+  cursor: pointer;
+}
+
+/* PROJECTS */
+/**/
+.my-heading {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin: 3rem 0 2rem 0;
+  color: #333;
+}
+
+/*Each card stays at minimum 400px*/
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  padding: 2rem 5rem;
+}
+.project-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 500px;
+}
+.project-card:hover {
+  transform: scale(1.05);
+}
+.project-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  object-position: center;
+  background-color: #000;
+  display: block;
+  margin: 0 auto;
+}
+.project-card h3 {
+  margin: 1rem;
+  color: #333;
+  text-align: center;
+}
+.project-card p {
+  margin: 0 1rem 1rem;
+  color: #555;
+  text-align: justify;
+}
+
+/* MODAL CARD */
+/*Popup that shows more details when click a project*/
+/*Covers the entire screen*/
+/*Centers the content*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  width: 90%;
+  max-width: 700px;
+  border-radius: 15px;
+  text-align: center;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: popup 0.3s ease;
+}
+.modal-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+.modal-image-container img {
+  max-height: 50vh;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 0 10px;
+}
+.img-nav {
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+.close-modal {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ABOUT */
+/*Full-screen section*/
+/*Uses a background image*/
+/*Text is aligned left*/
+/*Positioned vertically using flexbox to arrange elements from TOP to BOTTOM instead of left → right.*/
+.about {
+  background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('assets/Jean_jpg/Jean_cute.jpg') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 80px;
+  color: #fff;
+}
+.about-text {
+  width: 40%;
+  text-align: justify;
+}
+.my-heading_about {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 3.0;
+  color: #fff;
+}
+
+/* CONTACT */
+.contact {
+  padding: 5rem;
+}
+.my-heading_contact {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 3.0;
+  color: #000;
+}
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+}
+.contact-form {
+  width: 200%;
+  display: flex;
+  flex-direction: column;
+}
+.contact-form .form-controls {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.contact-form button {
+  padding: 10px 20px;
+  border: none;
+  background: #35A99C;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.contact-details {
+  width: 35%;
+}
+.contact-details h2 {
+  font-size: 25px;
+  line-height: 5.0;
+}
+.contact-details h3 {
+  font-size: 20px;
+  line-height: 0.0;
+}
+.contact-details p1 {
+  font-size: 15px;
+  line-height: 4.0;
+}
+
+/* FOOTER */
+/*Simple black background with centered icons.*/
+.footer {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.footer .social-links a {
+  color: #fff;
+  margin: 25px;
+  font-size: 30px;
+  display: inline-block;
+}
+
+/* FOCUS OUTLINE FOR ACCESSIBILITY */
+/*Controls how elements look when they are focused, either clicks OR navigates using the keyboard (eg. pressing Tab)*/
+a:focus, button:focus, input:focus, textarea:focus {
+  outline: 3px solid #237F5E;
+  outline-offset: 3px;
+}
+
+/* ========= TABLET PORTRAIT & LANDSCAPE ========= */
+@media screen and (min-width: 600px) and (max-width: 992px) {
+
+  /* Navbar */
+  .navbar{ 
+    padding: 16px; 
+    white-space: nowrap;
+  }
+
+  .logo-heading { 
+    font-size: 30px; 
+    margin-bottom: 8px; 
+  }
+
+  .menu {
+    display: none; 
+    flex-direction: row;
+    background: linear-gradient(180deg,transparent);
+    border-radius: 0 0 10px 10px;
+    text-align: right; 
+    padding: 1rem 0; 
+    right: 20px;
+    gap: 5px;
+    position: absolute;
+    z-index: 2000;
+  }
+
+  .menu-list {
+    flex-direction: row;
+    width: 90%;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .menu-list li {
+    margin: 8px 0;
+  }
+
+  .links {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 3000;
+  }
+
+  /* Hero */
+  .hero {
+    flex-direction: column;
+    height: 400px; 
+    padding: 32px; 
+    margin-top: 70px;
+  }
+
+  .greet-heading { font-size: 18px; }
+  .my-heading_name { font-size: 35px; }
+  
+  .sub-heading { 
+    font-size: 14px; 
+    max-width: 70%; 
+    margin: 10px 0; 
+  }
+
+  .intro-buttons .btn { margin: 10px 50px 10px 0; }
+
+  /* Projects */
+  .projects-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2rem; 
+    padding: 1.5rem;
+  }
+
+  .project-card img { max-height: 300px; }
+  .project-card h3 { font-size: 22px; }
+  .project-card p { font-size: 15px; }
+
+  /* Modal */
+  .modal-content { width: 80%; max-width: 800px; }
+  
+  .modal-image-container img { 
+    max-width: 80%; 
+    max-height: 75vh; 
+  }
+
+  /* About */
+  .about { 
+    flex-direction: column; 
+    padding: 16px; 
+    height: 500px;
+  }
+
+  .about-text { 
+    width: 50%; 
+    font-size: 14px; 
+  }
+
+  .my-heading_about { 
+    font-size: 45px; 
+    line-height: 5.0; 
+  }
+
+  /* Contact */
+  .contact { padding: 60px 48px; }
+  .contact-content { 
+    display: flex;
+    flex-wrap: nowrap; /* allow wrapping if too narrow */
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px; 
+  }
+  
+  .contact-form { 
+    width: 100%; 
+    margin-bottom: 20px; 
+  }
+
+  .contact-form button { width: 100%; }
+  
+  .contact-details { 
+    width: 55%; 
+    text-align: left;
+  }
+  
+  .contact-details h2 { font-size: 26px; }
+  .contact-details h3 { font-size: 20px; }
+  .contact-details p1 { font-size: 16px; }
+
+  /* Footer */
+  .footer .social-links a { 
+    font-size: 28px; 
+    margin: 12px; 
+  }
+}
+
+/* ========= MOBILE PORTRAIT(≤576px) ========= */
+@media screen and (max-width: 576px) {
+
+  /* Navbar */
+  .navbar { padding: 16px; }
+  
+  .logo-heading { 
+    font-size: 18px; 
+    margin-bottom: 8px; 
+  }
+  
+  .menu { 
+    display: none; 
+    flex-direction: column;
+    background: linear-gradient(180deg,transparent);
+    border-radius: 0 0 0px 0px;
+    width: 100%; 
+    padding: 1rem 0; 
+    top: 100%;
+    right: 0;
+    z-index: 2000;
+  }
+
+  .menu-list {
+    display: flex;
+    width: 90%;
+    flex-direction: column; 
+    justify-content: flex-end;   /* NOT space-between */
+    gap: 8px;                    /* smaller spacing */
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-list li { 
+    width: auto;
+    padding: 0;
+    margin: 3px 0; 
+    text-align: right;
+  }
+
+  .links { font-size: 15px; font-weight: 600;}
+  .hamburger { display: block; top: 15px; right: 15px; position: absolute; z-index: 3000;}
+
+  /* Hero */
+  .hero { 
+    flex-direction: column; 
+    height: 400px; 
+    padding: 32px; 
+    margin-top: 75px; 
+  }
+
+  .greet-heading { font-size: 15px; }
+  .my-heading_name { font-size: 20px; }
+  .sub-heading { font-size: 12px; max-width: 60%; margin: 8px 0; }
+  .intro-buttons .btn { width: 30%; margin: 8px 0; }
+  .get-in-touch-btn { width: 65%; padding: 12px 0; text-align: center;}
+
+  /* Projects */
+  .my-heading {font-size: 30px;}
+  .project-card{ height: 420px;}
+  .projects-grid { grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem;}
+  .project-card img { max-height: 280px; }
+  .project-card h3 { font-size: 18px; }
+  .project-card p { font-size: 14px; }
+
+  /* Modal */
+  .modal-content { width: 90%; max-width: 700px; max-height: 90vh; }
+  .modal-image-container img { max-width: 90%; max-height: 70vh; }
+
+  /* About */
+  .about { 
+    flex-direction: column; 
+    padding-left: 15px; 
+    text-align: left; 
+    height: 400px;
+  }
+
+  .about-text { 
+    width: 50%; 
+    font-size: 12px; 
+  }
+
+  .my-heading_about { font-size: 20px; }
+
+  /* Contact */
+  .contact { padding: 50px 32px; }
+  .my-heading_contact {font-size: 25px}
+  .contact-content { flex-direction: column; align-items: flex-start; gap: 10px;}
+  .contact-form { width: 100%; }
+  .contact-form button { width: 100%; margin-top: 1rem; }
+  .contact-details { width: 100%; margin-top: 16px; text-align: left; }
+  .contact-details h2 { font-size: 24px; }
+  .contact-details h3 { font-size: 18px; }
+  .contact-details p1 { font-size: 14px; }
+
+  /* Footer */
+  .footer .social-links a { font-size: 24px; margin: 10px; }
+}
+
+/* ========= MOBILE LANSCAPE(≤576px) ========= */
+@media screen and (min-width: 577px) and (max-width: 767px) {
+
+  /* Navbar */
+  .navbar { padding: 16px; }
+  .logo-heading { font-size: 18px; margin-bottom: 8px; }
+  .menu { 
+    display: none; 
+    flex-direction: column;
+    background: linear-gradient(180deg,transparent);
+    border-radius: 0 0 0px 0px;
+    width: 100%; 
+    padding: 1rem 0; 
+    right: 0;
+    z-index: 2000;
+  }
+
+  .menu-list {
+    flex-direction: row;
+    width: 90%;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .menu-list li { 
+    margin: 8px 0; 
+  }
+
+  .links { font-size: 15px; font-weight: 600;}
+  .hamburger { display: block; top: 15px; right: 15px; position: absolute; z-index: 3000;}
+
+  /* Hero */
+  .hero { 
+    flex-direction: column; 
+    height: 500px; 
+    padding: 32px; 
+    margin-top: 70px; 
+  }
+
+  .greet-heading { font-size: 15px; }
+  .my-heading_name { font-size: 25px; }
+  .sub-heading { font-size: 12px; max-width: 70%; margin: 8px 0; }
+  .intro-buttons .btn { width: 30%; margin: 8px 0; }
+  .get-in-touch-btn { width: 60%; padding: 12px 0; text-align: center;}
+
+  /* Projects */
+  .my-heading {font-size: 30px;}
+  .project-card{ 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;  
+    max-height: 450px;
+  }
+
+  .projects-grid {  
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 10px; 
+    padding: 1rem;
+  }
+
+  .project-card img { 
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #000;
+    display: block; 
+}
+  .project-card h3 { font-size: 16px; }
+  .project-card p { font-size: 14px; }
+
+  /* Modal */
+  .modal-content { width: 90%; max-width: 700px; max-height: 90vh; }
+  .modal-image-container img { max-width: 90%; max-height: 70vh; }
+
+  /* About */
+  .about { 
+    flex-direction: column; 
+    padding: 40px 60px; 
+    text-align: left; 
+    height: auto;
+    max-height: none;
+  }
+
+  .about-text { 
+    width: 45%; 
+    font-size: 12px; 
+  }
+
+  .my-heading_about { font-size: 25px; line-height: 3.0;}
+
+  /* Contact */
+  .contact { padding: 50px 32px; }
+  .my-heading_contact {font-size: 25px}
+  .contact-content { 
+    display: flex;
+    align-items: flex-start; 
+    gap: 10px;
+    flex-wrap: nowrap;  
+  }
+  .contact-form { width: 100%; }
+  .contact-form button { width: 100%; margin-top: 1rem; }
+  .contact-details { width: 55%; margin-top: 16px; text-align: left; }
+  .contact-details h2 { font-size: 24px; }
+  .contact-details h3 { font-size: 18px; }
+  .contact-details p1 { font-size: 14px; }
+
+  /* Footer */
+  .footer .social-links a { font-size: 24px; margin: 10px; }
+}
